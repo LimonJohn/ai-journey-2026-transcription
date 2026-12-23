@@ -1,0 +1,29 @@
+# Local environment and heavy downloadable assets
+.venv/
+wheelhouse/
+models/
+__pycache__/
+*.py[cod]
+
+# Local ffmpeg binary; use system ffmpeg or pass --ffmpeg
+tools/ffmpeg
+
+# Raw conference audio and machine transcripts are kept out of Git
+*.m4a
+*.mp3
+*.wav
+*.part.*
+AIJ_*/**/*.txt
+AIJ_*/**/*.json
+examples/**/*.txt
+examples/**/*.json
+examples/**/*.m4a
+
+# Empty hall placeholders
+**/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
