@@ -19,8 +19,9 @@ An end-to-end media and local ML pipeline for conference recordings:
 - **36 sessions** from **27–28 November 2026**.
 - **15.5 hours** of Russian-language audio.
 - Halls: Main Stage — 26 sessions, Green Hall — 8, Studio — 2.
-- Per session: audio, plain transcript, JSON with timed segments and metrics, and a Markdown summary.
-- All **36 ready summaries** are included under `AIJ_2026-11-27/` and `AIJ_2026-11-28/`.
+- The pipeline produces per session: audio, plain transcript, JSON with timed segments and metrics, and a Markdown summary.
+- All **36 ready summaries** are included: 16 under `AIJ_2026-11-27/` and 20 under `AIJ_2026-11-28/`.
+- Transcription ran on CUDA with `int8_float16`; measured RTF across the 36 sessions is 0.12–0.29 (median 0.16).
 
 Example: `examples/AI-to-Peer - человек и ИИ в одной команде/AI-to-Peer - человек и ИИ в одной команде.md`.
 
@@ -64,8 +65,9 @@ aij_audio.py --> VOD finevid --> ffmpeg --> <title>.m4a
 ├── NOTICE
 ├── requirements.txt
 ├── setup.sh
-├── AIJ_2026-11-27/                 ready summaries (36 sessions)
-├── AIJ_2026-11-28/
+├── AIJ 2026-11-27 — распределение по залам.md
+├── AIJ_2026-11-27/                 ready summaries (16 sessions)
+├── AIJ_2026-11-28/                 ready summaries (20 sessions)
 ├── docs/
 │   ├── CASE_STUDY.md               portfolio case study (EN)
 │   └── CASE_STUDY.ru.md            portfolio case study (RU)
@@ -107,7 +109,7 @@ override it.
 CPU fallback:
 
 ```bash
-.venv/bin/python tools/transcribe.py audio.m4a --device cpu --compute-type int8
+.venv/bin/python tools/transcribe.py path/to/audio.m4a --device cpu --compute-type int8
 ```
 
 More CLI examples and limitations: `tools/README.md` and `instructions/AGENT.md`.
